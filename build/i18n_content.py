@@ -2,6 +2,8 @@
 """영어(EN)·일본어(JA) 메인 페이지 콘텐츠 — 타겟: 10대 후반~20대 와패니즈·코케트·카와이 / 일본 10~20대 여성."""
 
 FEATURED_EN = {
+    "angel": ("Angel Wawa Kaomoji", "Winged puppy angel Wawa with halos & sparkles"),
+    "devil": ("Devil Wawa Kaomoji", "Cheeky puppy devil Wawa with horns & tridents"),
     "hbk": ("Hobby-Account Kaomoji", "Hime-gyaru · jirai-kei · coquette flair"),
     "coc": ("Coquette Kaomoji", "Ribbons, hearts & frills for the coquette look"),
     "mood": ("Mood Kaomoji", "Minimal, atmospheric and aesthetic faces"),
@@ -14,6 +16,8 @@ SEASON_EN = {
     "newyear": ("New Year & Celebration Kaomoji", "New year greetings and congrats"),
 }
 FEATURED_JA = {
+    "angel": ("天使ワワ 顔文字", "光輪と羽のわんちゃん天使ワワ"),
+    "devil": ("悪魔ワワ 顔文字", "いたずらっ子のわんちゃん悪魔ワワ"),
     "hbk": ("ホビアカ 顔文字", "量産型・地雷系・コケット デコ"),
     "coc": ("コケット 顔文字", "リボン・ハート・フリルでコケットに"),
     "mood": ("エモ顔文字", "ミニマルでおしゃれな雰囲気"),
@@ -31,10 +35,10 @@ EN = {
     "html_lang": "en",
     "locale": "en_US",
     "title": "Japanese Emoticons Kaomoji & Instagram Symbols Copy Paste | KAWAWAIMOJI",
-    "desc": "Copy cute Japanese kaomoji and aesthetic Instagram symbols in one tap. Coquette ribbons, angel wings, aesthetic text dividers, hearts and sparkles — 390 kaomoji & 194 symbols, free, no login.",
+    "desc": "Copy cute Japanese kaomoji and aesthetic Instagram symbols in one tap. Coquette ribbons, angel wings, aesthetic text dividers, hearts and sparkles — 424 kaomoji & 194 symbols, free, no login.",
     "keywords": "kawaii kaomoji, cute japanese emoticons copy paste, coquette instagram bio symbols, angel wing kaomoji, ribbon symbols, aesthetic text dividers, japanese emoticon copy, instagram bio symbols, kaomoji copy paste, hime gyaru kaomoji, jirai kei kaomoji, cute text faces",
     "og_title": "Cute Japanese Kaomoji & Aesthetic Instagram Symbols | KAWAWAIMOJI",
-    "og_desc": "390 kawaii kaomoji & 194 coquette Instagram symbols — ribbons, angel wings, sparkles, dividers. Tap to copy, free.",
+    "og_desc": "424 kawaii kaomoji & 194 coquette Instagram symbols — ribbons, angel wings, sparkles, dividers. Tap to copy, free.",
     "og_alt": "KAWAWAIMOJI — cute Japanese kaomoji and Instagram symbols, one-tap copy",
     "skip": "Skip to content",
     "nav": [("featured", "Featured"), ("season", "In Season"), ("kaomoji", "Kaomoji"), ("symbols", "Insta Symbols"), ("tools", "Line Break"), ("guide", "Guide"), ("faq", "FAQ")],
@@ -131,10 +135,10 @@ JA = {
     "html_lang": "ja",
     "locale": "ja_JP",
     "title": "可愛い顔文字・インスタ特殊文字 コピペ｜KAWAWAIMOJI",
-    "desc": "量産型・地雷系・コケット・ホビアカに使える可愛い顔文字とインスタ特殊文字をワンタップでコピー。顔文字390個・特殊文字194個、無料・ログイン不要。天使の羽・リボン・おしゃれな区切り線も。",
+    "desc": "量産型・地雷系・コケット・ホビアカに使える可愛い顔文字とインスタ特殊文字をワンタップでコピー。顔文字424個・特殊文字194個、無料・ログイン不要。天使の羽・リボン・おしゃれな区切り線も。",
     "keywords": "可愛い顔文字 コピペ, インスタ 特殊文字, 量産型 顔文字, 地雷系 顔文字, ホビアカ プロフィール, 天使の羽 顔文字, リボン 記号, コケット 顔文字, 推し活 顔文字, 顔文字 一覧, かわいい 顔文字, インスタ プロフィール 装飾, 空行 コピペ",
     "og_title": "可愛い顔文字・インスタ特殊文字 コピペ｜KAWAWAIMOJI",
-    "og_desc": "量産型・地雷系・コケット・ホビアカの可愛い顔文字390個とインスタ特殊文字194個。タップするだけでコピー、無料。",
+    "og_desc": "量産型・地雷系・コケット・ホビアカの可愛い顔文字424個とインスタ特殊文字194個。タップするだけでコピー、無料。",
     "og_alt": "KAWAWAIMOJI — 可愛い顔文字とインスタ特殊文字のワンタップコピー",
     "skip": "本文へスキップ",
     "nav": [("featured", "おすすめ"), ("season", "季節"), ("kaomoji", "顔文字"), ("symbols", "インスタ特殊文字"), ("tools", "改行・デコ"), ("guide", "ガイド"), ("faq", "FAQ")],

@@ -76,14 +76,14 @@ def run(base_url):
             check(f"{label}:hero-mascot", page.locator(".hero__wawa").is_visible() and page.locator(".hero__bubble").is_visible())
             pop_cells = page.locator("#kaomojiGrid .cell").count()
             sym_cells = page.locator("#symbolGrid .cell").count()
-            check(f"{label}:popular-initial", pop_cells == 36, f"cells={pop_cells}")
+            check(f"{label}:popular-initial", pop_cells == 48, f"cells={pop_cells}")
             check(f"{label}:symbols-initial", sym_cells == 36, f"cells={sym_cells}")
             cols = page.evaluate("getComputedStyle(document.querySelector('#kaomojiGrid')).gridTemplateColumns.split(' ').length")
             check(f"{label}:grid-cols", (cols == 3) if mobile else (cols >= 4), f"cols={cols}")
             if mobile:
                 fc = page.locator("#kaomojiGrid .card").first.bounding_box()
                 check(f"{label}:grid-above-fold", bool(fc and fc["y"] < 844), f"y={round(fc['y']) if fc else None}")
-            check(f"{label}:featured-cards=4", page.locator("#featured .curate__card").count() == 4, f"n={page.locator('#featured .curate__card').count()}")
+            check(f"{label}:featured-cards=6", page.locator("#featured .curate__card").count() == 6, f"n={page.locator('#featured .curate__card').count()}")
             check(f"{label}:season-cards=4", page.locator("#season .curate__card").count() == 4, f"n={page.locator('#season .curate__card').count()}")
             check(f"{label}:curate-pills=8", page.locator("#featured .curate__card").first.locator(".pill-copy").count() == 8)
             check(f"{label}:lang-switch", page.locator(".lang-switch__menu a").count() == 3 and "KO" in page.inner_text(".lang-switch summary"), page.inner_text(".lang-switch summary"))
@@ -143,7 +143,7 @@ def run(base_url):
             page.wait_for_timeout(200)
             check(f"{label}:cat-view", page.locator("#kaomoji").is_visible() and page.locator("#favSection").is_hidden())
             cat_cells = page.locator("#kaomojiGrid .cell").count()
-            check(f"{label}:cat-count", cat_cells == 36, f"cells={cat_cells}")
+            check(f"{label}:cat-count", cat_cells == 45, f"cells={cat_cells}")
             check(f"{label}:cat-title", "고양이" in page.inner_text("#kaomojiTitle"), page.inner_text("#kaomojiTitle"))
 
             # 6) 전체 + 더 보기
