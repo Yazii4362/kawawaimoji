@@ -11,6 +11,15 @@ BASE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(BASE)
 SITE = "https://kawawaimoji.vercel.app"
 ADSENSE = "ca-pub-3376087818534224"
+GA_TAG_ID = "G-L2M81LQZQ0"
+GA_SNIPPET = '''<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id={GA_TAG_ID}"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', '{GA_TAG_ID}');
+</script>'''.replace('{GA_TAG_ID}', GA_TAG_ID)
 PUB = "카와와이모지"
 BRAND_EN = "KAWAWAIMOJI"
 
@@ -224,6 +233,7 @@ def lang_page(cfg, data, lang):
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="/styles.css">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE}" crossorigin="anonymous"></script>
+{GA_SNIPPET}
 {ld(app_ld)}
 {ld(site_ld)}
 {ld(crumb_ld)}
@@ -599,6 +609,7 @@ def sub_head(title, desc, keywords, path, jsonld, og_title=None):
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="/styles.css">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE}" crossorigin="anonymous"></script>
+{GA_SNIPPET}
 {jsonld}
 </head>'''
     return head
