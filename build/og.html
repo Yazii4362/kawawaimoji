@@ -7,49 +7,56 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { width: 1200px; height: 630px; overflow: hidden; }
   body {
-    font-family: "Pretendard Variable", Pretendard, sans-serif;
+    font-family: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", sans-serif;
     background:
-      radial-gradient(640px 360px at 92% -10%, #e0f2fe 0%, rgba(224,242,254,0) 70%),
-      radial-gradient(460px 300px at 0% 110%, #fff1e8 0%, rgba(255,241,232,0) 72%),
+      radial-gradient(700px 380px at 96% -12%, #ede9fe 0%, rgba(237, 233, 254, 0) 70%),
+      radial-gradient(520px 340px at -4% 112%, #dbeafe 0%, rgba(219, 234, 254, 0) 72%),
       #ffffff;
     color: #0f172a;
     position: relative;
+    word-break: keep-all;
   }
-  .inner { position: absolute; inset: 0; padding: 56px 64px; display: flex; flex-direction: column; }
+  .inner { position: absolute; inset: 0; padding: 52px 60px; display: flex; flex-direction: column; }
   .top { display: flex; align-items: center; gap: 14px; }
-  .mark { width: 56px; height: 56px; border-radius: 17px; overflow: hidden; box-shadow: 0 14px 28px -12px rgba(14,165,233,.7); background: #0EA5E9; }
+  .mark { width: 58px; height: 58px; border-radius: 18px; overflow: hidden; box-shadow: 0 14px 28px -12px rgba(139, 92, 246, .65); background: #8b5cf6; }
   .mark img { width: 100%; height: 100%; display: block; object-fit: cover; }
-  .name { font-size: 30px; font-weight: 800; letter-spacing: -0.03em; }
-  .en { font-size: 13px; font-weight: 700; letter-spacing: 0.22em; color: #94a3b8; margin-left: 2px; margin-top: 6px; }
-  h1 { margin-top: 52px; font-size: 82px; line-height: 1.08; font-weight: 800; letter-spacing: -0.045em; max-width: 640px; }
-  h1 .hl { color: #0EA5E9; }
-  .sub { margin-top: 20px; font-size: 24px; font-weight: 500; color: #64748b; line-height: 1.5; max-width: 580px; }
+  .name { font-size: 34px; font-weight: 800; letter-spacing: -0.03em; }
+  .en { font-size: 14px; font-weight: 700; letter-spacing: 0.22em; color: #8b5cf6; margin-left: 4px; margin-top: 7px; }
+  h1 { margin-top: 44px; font-size: 54px; line-height: 1.16; font-weight: 800; letter-spacing: -0.045em; max-width: 660px; }
+  h1 .hl { background: linear-gradient(135deg, #8b5cf6 0%, #3b82f6 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .sub { margin-top: 18px; font-size: 21px; font-weight: 500; color: #64748b; line-height: 1.55; max-width: 590px; }
+  .sub b { color: #7c3aed; font-weight: 800; }
   .stats { margin-top: auto; display: flex; gap: 12px; align-items: center; }
-  .pill { border: 1.5px solid #e5e7eb; border-radius: 16px; background: rgba(255,255,255,.9); padding: 12px 18px; font-size: 18px; font-weight: 600; color: #334155; box-shadow: 0 14px 30px -22px rgba(15,23,42,.4); }
+  .pill { border: 2px solid #e9d5ff; border-radius: 16px; background: #fff; padding: 12px 18px; font-size: 18px; font-weight: 700; color: #334155; box-shadow: 0 14px 30px -22px rgba(139, 92, 246, .5); }
   .pill b { font-weight: 800; color: #0f172a; margin-right: 4px; }
-  .pill.sky { border-color: #bae6fd; background: #f0f9ff; color: #0369a1; }
-  .mascot { position: absolute; right: 34px; top: 176px; width: 470px; text-align: center; }
+  .pill.violet { border-color: #c4b5fd; color: #6d28d9; }
+  .pill.blue { border-color: #93c5fd; color: #1d4ed8; }
+  .pill.url { border-color: #bfdbfe; color: #2563eb; font-size: 16px; letter-spacing: 0.01em; }
+  .mascot { position: absolute; right: 40px; top: 190px; width: 440px; text-align: center; }
   .mascot img { width: 100%; height: auto; display: block; filter: drop-shadow(0 26px 26px rgba(15,23,42,.16)); }
-  .bubble { position: absolute; top: 0; left: 14px; background: #fff; border: 1.5px solid #e5e7eb; border-radius: 20px 20px 20px 6px; padding: 11px 20px; font-size: 21px; font-weight: 800; letter-spacing: -0.01em; box-shadow: 0 16px 28px -20px rgba(15,23,42,.4); transform: rotate(2deg); white-space: nowrap; }
-  .cap { margin-top: 10px; font-size: 15px; font-weight: 700; letter-spacing: 0.08em; color: #94a3b8; }
-  .cap i { font-style: normal; color: #FF6B35; }
-  .float { position: absolute; border: 1.5px solid #e5e7eb; border-radius: 20px; background: rgba(255,255,255,.92); padding: 14px 22px; font-size: 25px; font-weight: 500; color: #334155; box-shadow: 0 24px 44px -28px rgba(15,23,42,.45); white-space: nowrap; }
-  .f2 { right: 6px; top: 118px; transform: rotate(3deg); }
+  .bubble { position: absolute; top: -10px; left: 6px; z-index: 3; background: #fff; border: 2px solid #c4b5fd; border-radius: 20px 20px 20px 6px; padding: 9px 18px; font-size: 20px; font-weight: 800; letter-spacing: -0.01em; box-shadow: 0 16px 28px -20px rgba(139, 92, 246, .5); transform: rotate(2deg); white-space: nowrap; }
+  .cap { margin-top: 8px; font-size: 15px; font-weight: 700; letter-spacing: 0.08em; color: #94a3b8; }
+  .cap i { font-style: normal; color: #ff6b35; }
+  .float { position: absolute; z-index: 3; border-radius: 18px; background: #fff; padding: 12px 18px; font-size: 24px; font-weight: 500; color: #334155; white-space: nowrap; box-shadow: 0 22px 40px -26px rgba(59, 130, 246, .55); }
+  .f1 { right: 26px; top: 44px; transform: rotate(3deg); border: 2px solid #93c5fd; }
+  .f2 { right: 410px; top: 78px; transform: rotate(-4deg); border: 2px solid #c4b5fd; font-size: 22px; }
+  .f3 { right: 14px; bottom: 120px; transform: rotate(-2deg); border: 2px solid #c4b5fd; font-size: 22px; }
+  .f4 { position: absolute; right: 56px; bottom: 34px; font-size: 16px; font-weight: 800; letter-spacing: 0.02em; color: #2563eb; border: 2px solid #bfdbfe; border-radius: 999px; padding: 9px 16px; background: #fff; box-shadow: 0 14px 30px -22px rgba(59,130,246,.5); }
 </style>
 </head>
 <body>
   <div class="inner">
     <div class="top">
       <div class="mark"><img src="../apple-touch-icon.png" alt=""></div>
-      <span class="name">카와와모지</span>
-      <span class="en">KAWAWAMOJI</span>
+      <span class="name">카와와이모지</span>
+      <span class="en">KAWAWAIMOJI</span>
     </div>
-    <h1>마음에 드는 표정,<br><span class="hl">콕</span> 눌러 복사.</h1>
-    <p class="sub">일본 이모티콘부터 인스타 특수문자·구분선·투명 줄바꿈까지<br>검색하고 누르면 바로 클립보드에 담겨요.</p>
+    <h1>카오모지 &amp; 인스타 특수문자,<br><span class="hl">눌러서 바로 복사</span></h1>
+    <p class="sub">호비아카 · 코케트 · 시즌 큐레이션까지<br>카오모지 <b>390</b>개 · 인스타 특수문자 <b>194</b>개</p>
     <div class="stats">
-      <span class="pill sky"><b>390</b>카오모지</span>
-      <span class="pill sky"><b>194</b>인스타 특수문자</span>
-      <span class="pill"><b>0</b>원 · 로그인 없음</span>
+      <span class="pill violet"><b>390</b>카오모지</span>
+      <span class="pill blue"><b>194</b>인스타 특수문자</span>
+      <span class="pill">무료 · 로그인 없음</span>
     </div>
   </div>
   <div class="mascot">
@@ -57,6 +64,9 @@
     <img src="../img/wawa-pair.webp" alt="">
     <div class="cap">와와타로의 천사 와와 <i>·</i> 악마 와와</div>
   </div>
-  <span class="float f2">✦ ✧ ⋆ ˚ ｡</span>
+  <span class="float f1">꒰ঌ(˶ˆᗜˆ˵)໒꒱</span>
+  <span class="float f2">₍^. .^₎⟆</span>
+  <span class="float f3">𐙚 ⋆˚࿔ ୨୧</span>
+  <span class="f4">kawawaimoji.vercel.app</span>
 </body>
 </html>

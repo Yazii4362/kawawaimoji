@@ -4,3 +4,6 @@ build/__pycache__/
 .DS_Store
 node_modules/
 .vercel/
+
+build/verify-links-report.json
+tmp/

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""카와와모지 로컬 검증: 콘솔 에러·복사·검색·카테고리·즐겨찾기·최근 복사·도구·광고 슬롯·가로 스크롤 + 스크린샷."""
+"""카와와이모지 로컬 검증: 콘솔 에러·복사·검색·카테고리·즐겨찾기·최근 복사·도구·광고 슬롯·가로 스크롤 + 스크린샷."""
 import http.server
 import json
 import os
@@ -67,13 +67,27 @@ def run(base_url):
             page.wait_for_timeout(1200)
 
             # 1) 기본 렌더
-            check(f"{label}:title", "카와와모지" in page.title(), page.title())
-            check(f"{label}:h1", "콕" in page.inner_text("h1"), page.inner_text("h1")[:40])
+            check(f"{label}:title", "카와와이모지" in page.title(), page.title())
+            check(f"{label}:h1-sr", "카와와이모지" in (page.locator("h1").text_content() or ""), (page.locator("h1").text_content() or "")[:40])
+            check(f"{label}:hero-removed", page.locator(".hero__eyebrow, .hero__title, .hero__sub, .hero__stats").count() == 0)
+            hero_box = page.locator(".hero").bounding_box()
+            check(f"{label}:hero-compact", hero_box and hero_box["height"] <= (200 if mobile else 260), f"h={round(hero_box['height']) if hero_box else None}")
+            check(f"{label}:hero-quick=8", page.locator(".hero__quick .tag-btn").count() == 8, f"n={page.locator('.hero__quick .tag-btn').count()}")
+            check(f"{label}:hero-mascot", page.locator(".hero__wawa").is_visible() and page.locator(".hero__bubble").is_visible())
             pop_cells = page.locator("#kaomojiGrid .cell").count()
             sym_cells = page.locator("#symbolGrid .cell").count()
             check(f"{label}:popular-initial", pop_cells == 36, f"cells={pop_cells}")
             check(f"{label}:symbols-initial", sym_cells == 36, f"cells={sym_cells}")
-            check(f"{label}:stat", page.inner_text(".hero__stats").count("390") >= 1, page.inner_text(".hero__stats").replace("\n", " "))
+            cols = page.evaluate("getComputedStyle(document.querySelector('#kaomojiGrid')).gridTemplateColumns.split(' ').length")
+            check(f"{label}:grid-cols", (cols == 3) if mobile else (cols >= 4), f"cols={cols}")
+            if mobile:
+                fc = page.locator("#kaomojiGrid .card").first.bounding_box()
+                check(f"{label}:grid-above-fold", bool(fc and fc["y"] < 844), f"y={round(fc['y']) if fc else None}")
+            check(f"{label}:featured-cards=4", page.locator("#featured .curate__card").count() == 4, f"n={page.locator('#featured .curate__card').count()}")
+            check(f"{label}:season-cards=4", page.locator("#season .curate__card").count() == 4, f"n={page.locator('#season .curate__card').count()}")
+            check(f"{label}:curate-pills=8", page.locator("#featured .curate__card").first.locator(".pill-copy").count() == 8)
+            check(f"{label}:lang-switch", page.locator(".lang-switch__menu a").count() == 3 and "KO" in page.inner_text(".lang-switch summary"), page.inner_text(".lang-switch summary"))
+            check(f"{label}:explore-links", page.locator("#explore .explore__link").count() >= 12, f"n={page.locator('#explore .explore__link').count()}")
 
             # 2) 광고 슬롯 3개
             ads = page.locator(".ad-slot")
@@ -81,7 +95,7 @@ def run(base_url):
             for key in ("top", "mid", "bottom"):
                 box = page.locator(f'.ad-slot[data-slot="{key}"]').bounding_box()
                 vis = page.locator(f'.ad-slot[data-slot="{key}"]').is_visible()
-                check(f"{label}:ad-{key}-visible", vis and box and box["height"] >= 100, f"h={round(box['height']) if box else None}")
+                check(f"{label}:ad-{key}-visible", vis and box and box["height"] >= (90 if mobile else 100), f"h={round(box['height']) if box else None}")
             check(f"{label}:ad-ins-client", page.locator('.ad-slot ins.adsbygoogle[data-ad-client="ca-pub-3376087818534224"]').count() == 3)
 
             # 앵커 이동 시 고정 바에 제목이 가리지 않는지
@@ -173,6 +187,16 @@ def run(base_url):
             check(f"{label}:search-card-copy", page.inner_text("#toast.is-on #toastText") == page.locator("#searchGrid .card").first.get_attribute("data-copy"))
             page.locator("#searchClear").click()
             page.wait_for_timeout(250)
+
+            # 9-2) 추천 카드 알약 복사
+            pill = page.locator("#featured .pill-copy").first
+            pill.scroll_into_view_if_needed()
+            pill_val = pill.get_attribute("data-copy")
+            pill.click()
+            page.wait_for_timeout(250)
+            check(f"{label}:pill-copy", clipboard(page) == pill_val and page.inner_text("#toastText") == pill_val, repr(clipboard(page))[:40])
+            page.evaluate("window.scrollTo(0, 0)")
+            page.wait_for_timeout(200)
 
             # 10) 도구: 투명 공백
             blank_btn = page.locator("#blankList .btn").first

@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""index.template.html에 데이터 개수·인기 카오모지 그리드·noscript 목록을 채워 index.html을 만든다."""
+"""index.template.html에 데이터·큐레이션 카드·hreflang을 채워 index.html을 만든다.
+(다국어 페이지·카테고리·가이드 페이지 생성은 make_pages.py에서 이어서 처리한다.)"""
 import html
 import importlib.util
+import json
 import os
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(BASE)
+SITE = "https://kawawaimoji.vercel.app"
 
 
 def load_data_module():
@@ -20,6 +23,12 @@ def esc(s):
     return html.escape(str(s), quote=True)
 
 
+def read_data_js():
+    txt = open(os.path.join(ROOT, "data.js"), encoding="utf-8").read()
+    body = txt[txt.index("{"): txt.rindex("}") + 1]
+    return json.loads(body)
+
+
 def cell_html(item, type_):
     fav_btn = (
         '<button class="cell__fav" type="button" data-fav-btn data-type="%s" data-c="%s" data-text="%s" '
@@ -28,6 +37,7 @@ def cell_html(item, type_):
         % (type_, esc(item["c"]), esc(item["t"]), esc(item["t"]))
     )
     long_cls = " card--long" if len(item["t"]) > 22 else ""
+    wide_cls = " cell--wide" if len(item["t"]) >= 13 else ""
     sym_cls = " card--sym" if type_ == "s" else ""
     rare = (
         '<span class="card__rare" title="일부 기기에서 네모(□)로 보일 수 있어요">일부 기기</span>'
@@ -40,60 +50,69 @@ def cell_html(item, type_):
         '<span class="card__t">%s</span>%s</button>'
         % (long_cls, sym_cls, esc(item["t"]), type_, esc(item["c"]), esc(item["t"]), esc(item["t"]), rare)
     )
-    return '<div class="cell">%s%s</div>' % (card, fav_btn)
+    return '<div class="cell%s">%s%s</div>' % (wide_cls, card, fav_btn)
 
 
-def main():
-    m = load_data_module()
+def curate_cards(groups):
+    out = []
+    for g in groups:
+        pills = "".join(
+            '<button class="pill-copy" type="button" data-copy="%s" data-type="k" data-label="%s">%s</button>'
+            % (esc(it), esc(it), esc(it))
+            for it in g["items"]
+        )
+        out.append(
+            '        <article class="curate__card" id="curate-%s">\n'
+            '          <div class="curate__head">\n'
+            '            <span class="curate__emoji" aria-hidden="true">%s</span>\n'
+            '            <div>\n'
+            '              <h3 class="curate__title">%s <span class="curate__badge">%s</span></h3>\n'
+            '              <p class="curate__sub">%s</p>\n'
+            '            </div>\n'
+            '          </div>\n'
+            '          <div class="curate__pills">%s</div>\n'
+            '        </article>' % (g["id"], g["emoji"], esc(g["title"]), esc(g["badge"]), esc(g["sub"]), pills)
+        )
+    return "\n".join(out)
+
+
+def hreflang_links(lang):
+    ko = SITE + "/"
+    en = SITE + "/en"
+    ja = SITE + "/ja"
+    rows = [
+        ('ko', ko), ('en', en), ('ja', ja), ('x-default', ko),
+    ]
+    return "\n".join('<link rel="alternate" hreflang="%s" href="%s">' % (k, u) for k, u in rows)
+
+
+def build_main_ko(data, m):
     cats = [cid for cid, _ in m.CATEGORIES]
-    kaomoji = []
-    for cid in cats:
-        for t, k in m.KAOMOJI[cid]:
-            kaomoji.append({"t": t.strip(), "k": k, "c": cid})
-    for t, k, cid in m.EXTRA_POPULAR:
-        if not any(x["t"] == t for x in kaomoji):
-            kaomoji.append({"t": t, "k": k, "c": cid})
-
-    symbols = []
-    for cid, _ in m.SYM_CATEGORIES:
-        for t, k in m.SYMBOLS[cid]:
-            symbols.append({"t": t.strip(), "k": k, "c": cid})
-
-    for x in kaomoji + symbols:
-        if x["t"] in m.RARE:
-            x["rare"] = 1
-
-    pop = []
-    for rank, t in enumerate(m.POPULAR):
-        hit = next((x for x in kaomoji if x["t"] == t), None)
-        if hit:
-            pop.append(hit)
-
+    kaomoji = data["kaomoji"]
+    symbols = data["symbols"]
+    pop = [x for x in kaomoji if x.get("p")]
+    pop.sort(key=lambda x: x["p"])
     popular_grid = "\n".join(cell_html(x, "k") for x in pop)
 
-    # noscript용 전체 목록(카테고리별)
-    lines = []
     labels = dict(m.CATEGORIES)
-    for cid in cats:
-        lines.append("[" + labels[cid] + "]")
-        lines.extend(" ".join(t.strip() for t, _ in m.KAOMOJI[cid]).split("\n"))
-    noscript = "\n".join(lines)
-    # 너무 길지 않게 각 줄을 카오모지 8개씩 줄바꿈
     grouped = []
     for cid in cats:
         items = [t.strip() for t, _ in m.KAOMOJI[cid]]
         grouped.append("[" + labels[cid] + "]")
         for i in range(0, len(items), 8):
-            grouped.append("  ".join(items[i : i + 8]))
+            grouped.append("  ".join(items[i: i + 8]))
     noscript = "\n".join(grouped)
 
     tpl = open(os.path.join(BASE, "index.template.html"), encoding="utf-8").read()
     repl = {
+        "[[HREFLANG]]": hreflang_links("ko"),
         "[[KAO_COUNT]]": str(len(kaomoji)),
         "[[SYM_COUNT]]": str(len(symbols)),
         "[[CAT_COUNT]]": str(len(cats)),
         "[[POP_COUNT]]": str(len(pop)),
         "[[POPULAR_GRID]]": popular_grid,
+        "[[FEATURED_CARDS]]": curate_cards(data["featured"]),
+        "[[SEASON_CARDS]]": curate_cards(data["season"]),
         "[[NOSCRIPT_LIST]]": esc(noscript),
     }
     for k, v in repl.items():
@@ -101,11 +120,22 @@ def main():
     if "[[" in tpl:
         left = tpl[tpl.index("[[") : tpl.index("[[") + 60]
         raise SystemExit("unreplaced token: " + left)
-
-    out = os.path.join(ROOT, "index.html")
-    with open(out, "w", encoding="utf-8") as f:
+    with open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8") as f:
         f.write(tpl)
     print("index.html written:", len(kaomoji), "kaomoji,", len(symbols), "symbols,", len(pop), "popular")
+    return tpl
+
+
+def main():
+    m = load_data_module()
+    m.main()  # data.js 재생성
+    data = read_data_js()
+    ko_html = build_main_ko(data, m)
+    try:
+        import make_pages
+        make_pages.build_all(data, m, ko_html)
+    except ImportError:
+        print("make_pages not found - skip sub pages")
 
 
 if __name__ == "__main__":

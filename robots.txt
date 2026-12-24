@@ -4,4 +4,4 @@ Allow: /
 User-agent: Mediapartners-Google
 Allow: /
 
-Sitemap: https://kawawamoji.vercel.app/sitemap.xml
+Sitemap: https://kawawaimoji.vercel.app/sitemap.xml

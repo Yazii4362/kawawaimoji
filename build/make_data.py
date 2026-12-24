@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""카와와모지 데이터(카오모지·인스타 특수문자)를 data.js로 생성한다."""
+"""카와와이모지 데이터(카오모지·인스타 특수문자)를 data.js로 생성한다."""
 import json
 import os
 
@@ -789,6 +789,52 @@ def main():
         if x["t"] in RARE:
             x["rare"] = 1
 
+    featured = [
+        {
+            "id": "hbk", "emoji": "🎀", "title": "호비아카 카오모지", "badge": "인기",
+            "sub": "양산형·지뢰계·코케트 꾸미기",
+            "items": ["₍^. .^₎⟆", "꒰ঌ(˶ˆᗜˆ˵)໒꒱", "ദ്ദി*ˊᗜˋ*)", "(╥﹏╥)", "☆彡(✪▽✪)彡☆", "⋆｡°✩ ꒰ঌ(˶˃ ᵕ ˂˶)໒꒱ ✩°｡⋆", "૮₍ ˶ᵔ ᵕ ᵔ˶ ₎ა ♡", "໒꒰ྀིᐢ˶˃ ᵕ ˂˶ᐢ ꒱ྀི১"],
+        },
+        {
+            "id": "coc", "emoji": "🎀", "title": "코케트 카오모지", "badge": "인기",
+            "sub": "리본·하트·프릴로 꾸미는 코케트 감성",
+            "items": ["₊˚ʚ ᗢ₊˚✧ ﾟ.", "⋆˙⟡♡", "ʚ♡ɞ", "꒰ ¨̮ ꒱♡", "˚₊· ͟͟͞͞➳❥", "𐙚", "୨୧", "⋆˚࿔"],
+        },
+        {
+            "id": "mood", "emoji": "🖤", "title": "감성 카오모지", "badge": "추천",
+            "sub": "분위기 있는 미니멀·무드 감성",
+            "items": ["(｡•́︿•̀｡)", "( ˘ ³˘)♥", "₍ᐢ..ᐢ₎", "ʕ•ᴥ•ʔ", "✧˖°", "⋆⁺₊⋆ ☾ ⋆⁺₊⋆", "˙᧔ෆ᧓˙", "•᷄ɞ•᷅"],
+        },
+        {
+            "id": "basic", "emoji": "💬", "title": "기본 만능 카오모지", "badge": "추천",
+            "sub": "어디에나 어울리는 기본 표정",
+            "items": ["(^_^)", "(≧▽≦)", "(T_T)", "(;´▽｀)", "(・ω・)", "(๑'ᵕ'๑)⸝⋆*", "(´▽`ʃƪ)", "(￣▽￣)ノ"],
+        },
+    ]
+
+    season = [
+        {
+            "id": "xmas", "emoji": "🎄", "title": "크리스마스 카오모지", "badge": "인기",
+            "sub": "크리스마스 인사 메시지에",
+            "items": ["(^∇-)☆Xmas☆(-∇^)", "🎄(*´∀`*)🎄", "🎅(≧▽≦)🎁", "☃(´･ω･`)☃", "🎄✧₊⁺", "🎄 (˶ᵔ ᵕ ᵔ˶) 🎄", "☆★ Merry Christmas ★☆", "(｡･ω･｡)ﾉ♡ Xmas"],
+        },
+        {
+            "id": "winter", "emoji": "❄️", "title": "겨울·눈꽃 카오모지", "badge": "시즌",
+            "sub": "첫눈·겨울 인사에",
+            "items": ["☃︎ ❄ ❅", "❄︎ ✧₊⁺", "(*ˊᗜˋ*)❄", "⋆｡°✩ ❄️ ✩°｡⋆", "(ˆ꒳ˆ;)☃", "❅*·.˚ ˚.·*❅", "(´-ω-`)・。.・゜✭・.・✫・", "✧˖°❄︎✧˖°"],
+        },
+        {
+            "id": "yearend", "emoji": "🎆", "title": "연말 카오모지", "badge": "인기",
+            "sub": "연말 카운트다운에",
+            "items": ["🎆(*´∀`*)🎆", "(ﾉ*>∀<)ﾉ🎉", "۹(ˊᗜˋ*)و", "🎉(*ˊᗜˋ*)🎊", "(/^▽^)/ 🎊", "✨(´∀`)ﾉ", "🥂۹(ˊᗜˋ*)و", "🎆(≧▽≦)🎆"],
+        },
+        {
+            "id": "newyear", "emoji": "🎉", "title": "새해·축하 카오모지", "badge": "시즌",
+            "sub": "새해 인사와 축하 메시지에",
+            "items": ["🎉(*ˊᗜˋ*)🎊", "٩(ˊᗜˋ*)و", "(≧∇≦)/ ✨", "🎊₍˄·͈༝·͈˄₎🎊", "(๑˃ᴗ˂)ﻭ", "🎆✧₊⁺", "(*ˊᗜˋ*)ﾉ", "☆彡(✪▽✪)彡☆"],
+        },
+    ]
+
     data = {
         "categories": [{"id": "all", "label": "전체"}, {"id": "pop", "label": "인기"}]
         + [{"id": cid, "label": label} for cid, label in CATEGORIES],
@@ -797,11 +843,14 @@ def main():
         "symbols": symbols,
         "templates": [{"tpl": t, "label": l} for t, l in TEMPLATES],
         "blanks": [{"label": l, "desc": d, "value": v} for l, d, v in BLANKS],
+        "featured": featured,
+        "season": season,
+        "meta": {"kaoCount": len(kaomoji), "symCount": len(symbols)},
     }
 
     out = os.path.join(ROOT, "data.js")
     with open(out, "w", encoding="utf-8") as f:
-        f.write("/* 카와와모지 데이터 — 카오모지 %d개 · 인스타 특수문자 %d개 */\n" % (len(kaomoji), len(symbols)))
+        f.write("/* 카와와이모지 데이터 — 카오모지 %d개 · 인스타 특수문자 %d개 */\n" % (len(kaomoji), len(symbols)))
         f.write("window.KAWAWA_DATA = ")
         json.dump(data, f, ensure_ascii=False, indent=1)
         f.write(";\n")

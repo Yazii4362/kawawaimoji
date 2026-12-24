@@ -1,24 +1,39 @@
 /* ==========================================================================
-   카와와모지 (KAWAWAMOJI) — 원클릭 복사 · 검색 · 즐겨찾기 · 최근 복사 · 꾸미기 도구
+   카와와이모지 (KAWAWAIMOJI) — 원클릭 복사 · 검색 · 즐겨찾기 · 최근 복사 · 꾸미기 도구
    ========================================================================== */
 (function () {
   "use strict";
 
-  var D = window.KAWAWA_DATA || { categories: [], symCategories: [], kaomoji: [], symbols: [], templates: [], blanks: [] };
+  var D = window.KAWAWA_DATA || { categories: [], symCategories: [], kaomoji: [], symbols: [], templates: [], blanks: [], featured: [], season: [] };
+
+  /* ---------- 언어 (KO · EN · JA) ---------- */
+  var I18N = window.KAWAWA_I18N || { ko: {} };
+  var LANG = (document.documentElement.getAttribute("lang") || "ko").toLowerCase().slice(0, 2);
+  if (!I18N[LANG]) LANG = "ko";
+  var L = I18N[LANG];
+  var L0 = I18N.ko || {};
+  function t(key, vars) {
+    var s2 = L[key] !== undefined ? L[key] : (L0[key] !== undefined ? L0[key] : key);
+    if (vars) {
+      Object.keys(vars).forEach(function (k) { s2 = s2.replace(new RegExp("\\{" + k + "\\}", "g"), vars[k]); });
+    }
+    return s2;
+  }
 
   var KAO_PAGE = 48;
   var SYM_PAGE = 36;
   var RECENT_MAX = 10;
-  var KEY_FAV = "kawawamoji:favorites";
-  var KEY_RECENT = "kawawamoji:recent";
+  var KEY_FAV = "kawawaimoji:favorites";
+  var KEY_RECENT = "kawawaimoji:recent";
 
   var $ = function (sel, el) { return (el || document).querySelector(sel); };
   var $$ = function (sel, el) { return Array.prototype.slice.call((el || document).querySelectorAll(sel)); };
 
   /* ---------- 라벨 맵 ---------- */
+  var LABELS = L.labels || {};
   var CAT_LABEL = {};
-  D.categories.forEach(function (c) { CAT_LABEL[c.id] = c.label; });
-  D.symCategories.forEach(function (c) { CAT_LABEL[c.id] = c.label; });
+  D.categories.forEach(function (c) { CAT_LABEL[c.id] = LABELS[c.id] || c.label; });
+  D.symCategories.forEach(function (c) { CAT_LABEL[c.id] = LABELS[c.id] || c.label; });
 
   /* ---------- 상태 ---------- */
   var state = { q: "", cat: "pop", symCat: "all", kPage: 1, sPage: 1 };
@@ -108,27 +123,35 @@
     opts = opts || {};
     var fav = isFav(type, item.t);
     var long = item.t.length > 22 ? " card--long" : "";
+    var wide = item.t.length >= 13 ? " cell--wide" : "";
     var cls = "card" + long + (type === "s" ? " card--sym" : "");
     var tag = opts.tag ? '<span class="card__tag">' + esc(CAT_LABEL[item.c] || "") + "</span>" : "";
-    var rare = item.rare ? '<span class="card__rare" title="일부 기기에서 네모(□)로 보일 수 있어요">일부 기기</span>' : "";
+    var rare = item.rare ? '<span class="card__rare" title="' + esc(t("rareTitle")) + '">' + esc(t("rareBadge")) + "</span>" : "";
     return (
-      '<div class="cell">' +
+      '<div class="cell' + wide + '">' +
         '<button class="' + cls + '" type="button" data-copy="' + esc(item.t) + '" data-type="' + type + '" data-c="' + esc(item.c) + '"' +
-        ' aria-label="' + esc(item.t) + ' 복사하기" title="눌러서 복사">' +
+        ' aria-label="' + esc(t("copyAria", { t: item.t })) + '" title="' + esc(t("copied").replace("!", "")) + '">' +
           '<span class="card__t">' + esc(item.t) + "</span>" + tag + rare +
         "</button>" +
         '<button class="cell__fav' + (fav ? " is-on" : "") + '" type="button" data-fav-btn data-type="' + type + '" data-c="' + esc(item.c) + '"' +
         ' data-text="' + esc(item.t) + '" aria-pressed="' + (fav ? "true" : "false") + '"' +
-        ' aria-label="' + esc(item.t) + " 즐겨찾기 " + (fav ? "해제" : "추가") + '" title="즐겨찾기">' + HEART_SVG + "</button>" +
+        ' aria-label="' + esc(t("favAria", { t: item.t, state: fav ? t("favStateRemove") : t("favStateAdd") })) + '" title="' + esc(t("favTitle")) + '">' + HEART_SVG + "</button>" +
       "</div>"
     );
+  }
+
+  function repFor(catId) {
+    var pool = D.kaomoji.filter(function (x) { return x.c === catId; });
+    var pop = pool.filter(function (x) { return x.p; });
+    var pick = (pop.length ? pop : pool)[0];
+    return pick && pick.t.length <= 10 ? pick.t : "";
   }
 
   /* ---------- 카테고리 칩 ---------- */
   function buildChips() {
     var favChip =
       '<button class="chip chip--fav" type="button" data-cat="fav" aria-pressed="' + (state.cat === "fav") + '">' +
-      HEART_SVG + '<span>즐겨찾기</span><b id="favChipCount">' + favorites.length + "</b></button>";
+      HEART_SVG + '<span>' + t("favChip") + '</span><b id="favChipCount">' + favorites.length + "</b></button>";
 
     var ordered = D.categories.slice().sort(function (a, b) {
       var rank = { pop: 0, all: 1 };
@@ -138,14 +161,17 @@
     });
 
     els.catChips.innerHTML = favChip + ordered.map(function (c) {
-      return '<button class="chip" type="button" data-cat="' + c.id + '" aria-pressed="' + (state.cat === c.id) + '">' + esc(c.label) + "</button>";
+      var rep = (c.id === "all" || c.id === "pop") ? "" : repFor(c.id);
+      var repHtml = rep ? '<span class="chip__rep" aria-hidden="true">' + esc(rep) + "</span>" : "";
+      var label = LABELS[c.id] || c.label;
+      return '<button class="chip" type="button" data-cat="' + c.id + '" aria-pressed="' + (state.cat === c.id) + '">' + repHtml + esc(label) + "</button>";
     }).join("");
     els.favChipCount = $("#favChipCount");
 
     els.symChips.innerHTML =
-      '<button class="chip" type="button" data-symcat="all" aria-pressed="' + (state.symCat === "all") + '">전체</button>' +
+      '<button class="chip" type="button" data-symcat="all" aria-pressed="' + (state.symCat === "all") + '">' + esc(t("all")) + "</button>" +
       D.symCategories.map(function (c) {
-        return '<button class="chip" type="button" data-symcat="' + c.id + '" aria-pressed="' + (state.symCat === c.id) + '">' + esc(c.label) + "</button>";
+        return '<button class="chip" type="button" data-symcat="' + c.id + '" aria-pressed="' + (state.symCat === c.id) + '">' + esc(LABELS[c.id] || c.label) + "</button>";
       }).join("");
   }
 
@@ -177,10 +203,11 @@
     var tokens = query.toLowerCase().split(/\s+/).filter(Boolean);
     if (!tokens.length) return [];
     var out = [];
+    var extra = L.extra || {};
     function match(item, type) {
       var cat = CAT_LABEL[item.c] || "";
-      var hay = (item.t + " " + item.k + " " + cat + " " +
-        (type === "k" ? "카오모지 이모티콘 얼굴 표정 일본" : "인스타 인스타그램 특수문자 기호 장식 프로필")).toLowerCase();
+      var hay = (item.t + " " + item.k + " " + cat + " " + (extra[item.c] || "") + " " +
+        (type === "k" ? t("searchK") : t("searchS"))).toLowerCase();
       return tokens.every(function (tk) { return hay.indexOf(tk) !== -1; });
     }
     D.kaomoji.forEach(function (x) { if (match(x, "k")) { out.push({ item: x, type: "k" }); } });
@@ -226,12 +253,12 @@
     var items = kaomojiList();
     var shown = items.slice(0, state.kPage * KAO_PAGE);
     els.kaomojiGrid.innerHTML = shown.map(function (x) { return cellHTML(x, "k"); }).join("");
-    els.kaomojiCount.innerHTML = "<b>" + items.length + "</b>개";
+    els.kaomojiCount.innerHTML = t("count", { n: items.length });
 
-    var label = CAT_LABEL[state.cat] || "인기";
-    if (state.cat === "pop") els.kaomojiTitle.textContent = "지금 많이 찾는 카오모지";
-    else if (state.cat === "all") els.kaomojiTitle.textContent = "모든 카오모지";
-    else els.kaomojiTitle.textContent = label + " 카오모지";
+    var label = CAT_LABEL[state.cat] || CAT_LABEL.pop;
+    if (state.cat === "pop") els.kaomojiTitle.textContent = t("popTitle");
+    else if (state.cat === "all") els.kaomojiTitle.textContent = t("allTitle");
+    else els.kaomojiTitle.textContent = t("catTitle", { label: label });
 
     els.kaomojiGrid.hidden = items.length === 0;
     els.kaomojiEmpty.hidden = items.length !== 0;
@@ -242,8 +269,8 @@
     var items = symbolList();
     var shown = items.slice(0, state.sPage * SYM_PAGE);
     els.symbolGrid.innerHTML = shown.map(function (x) { return cellHTML(x, "s"); }).join("");
-    els.symbolCount.innerHTML = "<b>" + items.length + "</b>개";
-    els.symbolTitle.textContent = state.symCat === "all" ? "인스타 특수문자 전체" : (CAT_LABEL[state.symCat] || "특수문자") + " 특수문자";
+    els.symbolCount.innerHTML = t("count", { n: items.length });
+    els.symbolTitle.textContent = state.symCat === "all" ? t("symAllTitle") : t("symCatTitle", { label: CAT_LABEL[state.symCat] || "" });
     els.moreSymWrap.hidden = shown.length >= items.length;
   }
 
@@ -251,8 +278,8 @@
     var res = searchAll(q);
     var k = res.filter(function (r) { return r.type === "k"; }).length;
     var s = res.length - k;
-    els.searchTitle.textContent = "‘" + q + "’ 검색 결과";
-    els.searchCount.innerHTML = "<b>" + res.length + "</b>개 <span class='search-mix'>카오모지 " + k + " · 특수문자 " + s + "</span>";
+    els.searchTitle.textContent = t("searchTitle", { q: q });
+    els.searchCount.innerHTML = t("searchCount", { n: res.length, k: k, s: s });
     els.searchGrid.innerHTML = res.map(function (r) { return cellHTML(r.item, r.type, { tag: true }); }).join("");
     els.searchGrid.hidden = res.length === 0;
     els.searchEmpty.hidden = res.length !== 0;
@@ -278,7 +305,7 @@
       var on = isFav(b.getAttribute("data-type"), b.getAttribute("data-text"));
       b.classList.toggle("is-on", on);
       b.setAttribute("aria-pressed", String(on));
-      var label = b.getAttribute("data-text") + " 즐겨찾기 " + (on ? "해제" : "추가");
+      var label = t("favAria", { t: b.getAttribute("data-text"), state: on ? t("favStateRemove") : t("favStateAdd") });
       b.setAttribute("aria-label", label);
     });
   }
@@ -301,7 +328,7 @@
     els.recentBar.hidden = false;
     els.recentList.innerHTML = recent.map(function (r) {
       var long = r.t.length > 22 ? " recent__item--long" : "";
-      return '<button class="recent__item' + long + '" type="button" data-copy="' + esc(r.t) + '" data-type="' + r.type + '" aria-label="' + esc(r.t) + ' 다시 복사">' + esc(r.t) + "</button>";
+      return '<button class="recent__item' + long + '" type="button" data-copy="' + esc(r.t) + '" data-type="' + r.type + '" aria-label="' + esc(t("recentAria", { t: r.t })) + '">' + esc(r.t) + "</button>";
     }).join("");
   }
 
@@ -339,7 +366,7 @@
     meta = meta || {};
     var done = function (ok) {
       if (!ok) {
-        showToast(text, "복사 권한이 없어요. 길게 눌러 직접 복사해 주세요.");
+        showToast(text, t("copyFail"));
         return;
       }
       if (meta.cell) {
@@ -359,7 +386,7 @@
 
   var toastTimer;
   function showToast(text, label) {
-    els.toastLabel.textContent = "복사했어요!";
+    els.toastLabel.textContent = t("copied");
     if (label) {
       els.toastText.textContent = label;
     } else {
@@ -374,13 +401,15 @@
 
   /* ---------- 도구: 투명 공백 ---------- */
   function renderBlanks() {
+    var bl = L.blanks || L0.blanks || [];
     els.blankList.innerHTML = D.blanks.map(function (b, i) {
+      var bi = bl[i] || b;
       return (
         '<div class="blank">' +
-          '<div class="blank__info"><strong>' + esc(b.label) + "</strong><span>" + esc(b.desc) + "</span></div>" +
+          '<div class="blank__info"><strong>' + esc(bi.label) + "</strong><span>" + esc(bi.desc) + "</span></div>" +
           '<div class="blank__row">' +
             '<code class="blank__preview">' + esc(b.value) + "</code>" +
-            '<button class="btn btn--sky" type="button" data-copy="' + esc(b.value) + '" data-label="' + esc(b.label) + '">복사</button>' +
+            '<button class="btn btn--sky" type="button" data-copy="' + esc(b.value) + '" data-label="' + esc(bi.label) + '">' + esc(t("copyBtn")) + "</button>" +
           "</div>" +
         "</div>"
       );
@@ -389,13 +418,15 @@
 
   /* ---------- 도구: 바이오 꾸미기 ---------- */
   function renderBio() {
-    var raw = (els.bioInput.value || "").trim() || "카와와모지";
-    els.bioList.innerHTML = D.templates.map(function (t) {
-      var text = t.tpl.replace("{t}", raw);
+    var raw = (els.bioInput.value || "").trim() || t("bioDefault");
+    var tl = L.templates || L0.templates || [];
+    els.bioList.innerHTML = D.templates.map(function (tp, i) {
+      var text = tp.tpl.replace("{t}", raw);
+      var lab = tl[i] || tp.label;
       return (
-        '<button class="bio-item" type="button" data-copy="' + esc(text) + '" data-label="' + esc(t.label) + ' 꾸미기">' +
+        '<button class="bio-item" type="button" data-copy="' + esc(text) + '" data-label="' + esc(t("bioLabel", { label: lab })) + '">' +
           '<span class="bio-item__t">' + esc(text) + "</span>" +
-          '<span class="bio-item__c">복사</span>' +
+          '<span class="bio-item__c">' + esc(t("bioCopy")) + "</span>" +
         "</button>"
       );
     }).join("");
