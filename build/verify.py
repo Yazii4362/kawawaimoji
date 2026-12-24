@@ -36,6 +36,7 @@ def clipboard(page):
 def run(base_url):
     report = {"url": base_url, "errors": [], "page_errors": [], "failed": [], "checks": {}, "shots": []}
     ok = True
+    pref = "live" if "vercel.app" in base_url else "local"
 
     def check(name, cond, extra=""):
         nonlocal ok
@@ -93,10 +94,10 @@ def run(base_url):
             page.wait_for_timeout(400)
 
             # 첫 화면(인터랙션 전) 스크린샷
-            p_top = os.path.join(SHOTS, f"local-{label}-hero.png")
+            p_top = os.path.join(SHOTS, f"{pref}-{label}-hero.png")
             page.screenshot(path=p_top)
             report["shots"].append(p_top)
-            p_full = os.path.join(SHOTS, f"local-{label}-full.png")
+            p_full = os.path.join(SHOTS, f"{pref}-{label}-full.png")
             page.screenshot(path=p_full, full_page=True)
             report["shots"].append(p_full)
 
@@ -121,7 +122,7 @@ def run(base_url):
             check(f"{label}:fav-view", page.locator("#favSection").is_visible() and page.locator("#favGrid .cell").count() == 1 and page.locator("#kaomoji").is_hidden())
             fav_text = page.locator("#favGrid .card").first.get_attribute("data-copy")
             check(f"{label}:fav-text", fav_text == first_text, f"{fav_text!r}")
-            page.screenshot(path=os.path.join(SHOTS, f"local-{label}-favorites.png"))
+            page.screenshot(path=os.path.join(SHOTS, f"{pref}-{label}-favorites.png"))
 
             # 5) 카테고리: 고양이
             page.locator('#catChips [data-cat="cat"]').click()
@@ -211,7 +212,7 @@ def run(base_url):
             # 인터랙션 후 스크린샷
             page.evaluate("window.scrollTo(0, 0)")
             page.wait_for_timeout(300)
-            p_after = os.path.join(SHOTS, f"local-{label}-after.png")
+            p_after = os.path.join(SHOTS, f"{pref}-{label}-after.png")
             page.screenshot(path=p_after)
             report["shots"].append(p_after)
 
@@ -220,7 +221,7 @@ def run(base_url):
                 for sel, nm in (("#kaomoji", "kaomoji"), ("#symbols", "symbols"), ("#tools", "tools"), ("#guide", "guide"), ("#faq", "faq")):
                     page.locator(sel).scroll_into_view_if_needed()
                     page.wait_for_timeout(250)
-                    p = os.path.join(SHOTS, f"local-desktop-{nm}.png")
+                    p = os.path.join(SHOTS, f"{pref}-desktop-{nm}.png")
                     page.screenshot(path=p)
                     report["shots"].append(p)
 

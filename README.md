@@ -1,5 +1,7 @@
 # 카와와모지 (KAWAWAMOJI) · 카오모지 & 인스타 특수문자 원클릭 복사
 
+> 카오모지(KAOMOJI) + 와와타로(WAWA_tarot)의 천사·악마 치와와 마스코트를 합친 이름입니다. 마스코트 이미지(`img/wawa-*.webp`, `img/*-icon.webp`, 파비콘·OG)는 `Yazii4362/WAWA_tarot`의 에셋을 그대로 사용했습니다.
+
 일본 이모티콘(카오모지) 390개와 인스타그램 프로필 특수문자 194개를 검색하고 누르면 바로 클립보드에 복사되는 정적 웹사이트입니다. 빌드 과정 없이 그대로 Vercel에 배포됩니다.
 
 - 라이브: https://kawawamoji.vercel.app
