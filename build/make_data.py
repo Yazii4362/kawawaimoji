@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""모지콕 데이터(카오모지·인스타 특수문자)를 data.js로 생성한다."""
+"""카와와모지 데이터(카오모지·인스타 특수문자)를 data.js로 생성한다."""
 import json
 import os
 
@@ -801,8 +801,8 @@ def main():
 
     out = os.path.join(ROOT, "data.js")
     with open(out, "w", encoding="utf-8") as f:
-        f.write("/* 모지콕 데이터 — 카오모지 %d개 · 인스타 특수문자 %d개 */\n" % (len(kaomoji), len(symbols)))
-        f.write("window.MOJI_DATA = ")
+        f.write("/* 카와와모지 데이터 — 카오모지 %d개 · 인스타 특수문자 %d개 */\n" % (len(kaomoji), len(symbols)))
+        f.write("window.KAWAWA_DATA = ")
         json.dump(data, f, ensure_ascii=False, indent=1)
         f.write(";\n")
 

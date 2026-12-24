@@ -1,6 +1,6 @@
 {
-  "name": "모지콕 MojiKok — 카오모지·인스타 특수문자 복사",
-  "short_name": "모지콕",
+  "name": "카와와모지 KAWAWAMOJI — 카오모지·인스타 특수문자 복사",
+  "short_name": "카와와모지",
   "description": "일본 이모티콘(카오모지)과 인스타 특수문자를 눌러서 바로 복사하는 무료 도구",
   "lang": "ko",
   "start_url": "/",
@@ -8,6 +8,15 @@
   "background_color": "#ffffff",
   "theme_color": "#0EA5E9",
   "icons": [
-    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+    {
+      "src": "/favicon-48.png",
+      "sizes": "48x48",
+      "type": "image/png"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
   ]
 }

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""모지콕 로컬 검증: 콘솔 에러·복사·검색·카테고리·즐겨찾기·최근 복사·도구·광고 슬롯·가로 스크롤 + 스크린샷."""
+"""카와와모지 로컬 검증: 콘솔 에러·복사·검색·카테고리·즐겨찾기·최근 복사·도구·광고 슬롯·가로 스크롤 + 스크린샷."""
 import http.server
 import json
 import os
@@ -66,7 +66,7 @@ def run(base_url):
             page.wait_for_timeout(1200)
 
             # 1) 기본 렌더
-            check(f"{label}:title", "모지콕" in page.title(), page.title())
+            check(f"{label}:title", "카와와모지" in page.title(), page.title())
             check(f"{label}:h1", "콕" in page.inner_text("h1"), page.inner_text("h1")[:40])
             pop_cells = page.locator("#kaomojiGrid .cell").count()
             sym_cells = page.locator("#symbolGrid .cell").count()

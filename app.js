@@ -1,16 +1,16 @@
 /* ==========================================================================
-   모지콕 (MojiKok) — 원클릭 복사 · 검색 · 즐겨찾기 · 최근 복사 · 꾸미기 도구
+   카와와모지 (KAWAWAMOJI) — 원클릭 복사 · 검색 · 즐겨찾기 · 최근 복사 · 꾸미기 도구
    ========================================================================== */
 (function () {
   "use strict";
 
-  var D = window.MOJI_DATA || { categories: [], symCategories: [], kaomoji: [], symbols: [], templates: [], blanks: [] };
+  var D = window.KAWAWA_DATA || { categories: [], symCategories: [], kaomoji: [], symbols: [], templates: [], blanks: [] };
 
   var KAO_PAGE = 48;
   var SYM_PAGE = 36;
   var RECENT_MAX = 10;
-  var KEY_FAV = "mojikok:favorites";
-  var KEY_RECENT = "mojikok:recent";
+  var KEY_FAV = "kawawamoji:favorites";
+  var KEY_RECENT = "kawawamoji:recent";
 
   var $ = function (sel, el) { return (el || document).querySelector(sel); };
   var $$ = function (sel, el) { return Array.prototype.slice.call((el || document).querySelectorAll(sel)); };
@@ -389,7 +389,7 @@
 
   /* ---------- 도구: 바이오 꾸미기 ---------- */
   function renderBio() {
-    var raw = (els.bioInput.value || "").trim() || "모지콕";
+    var raw = (els.bioInput.value || "").trim() || "카와와모지";
     els.bioList.innerHTML = D.templates.map(function (t) {
       var text = t.tpl.replace("{t}", raw);
       return (

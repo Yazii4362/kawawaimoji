@@ -1,11 +1,11 @@
 /* ==========================================================================
-   모지콕 광고 설정
+   카와와모지 광고 설정
    --------------------------------------------------------------------------
    Google AdSense 광고 단위를 만들면 아래 slots 값에 슬롯 ID(숫자 10자리)를 넣어 주세요.
    값이 비어 있는 동안에는 페이지의 3개 광고 자리에 깔끔한 "광고 영역" 안내가 보입니다.
    값이 들어가는 순간 해당 자리가 실제 광고 단위로 바뀝니다.
    ========================================================================== */
-window.MOJI_AD_CONFIG = {
+window.KAWAWA_AD_CONFIG = {
   enabled: true,
   adsense: {
     client: "ca-pub-3376087818534224",
@@ -18,7 +18,7 @@ window.MOJI_AD_CONFIG = {
 };
 
 (function () {
-  var cfg = window.MOJI_AD_CONFIG || {};
+  var cfg = window.KAWAWA_AD_CONFIG || {};
   if (!cfg.enabled) return;
   var slots = Array.prototype.slice.call(document.querySelectorAll(".ad-slot"));
   slots.forEach(function (el) {

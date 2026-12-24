@@ -1,8 +1,8 @@
-# 모지콕 (MojiKok) · 카오모지 & 인스타 특수문자 원클릭 복사
+# 카와와모지 (KAWAWAMOJI) · 카오모지 & 인스타 특수문자 원클릭 복사
 
 일본 이모티콘(카오모지) 390개와 인스타그램 프로필 특수문자 194개를 검색하고 누르면 바로 클립보드에 복사되는 정적 웹사이트입니다. 빌드 과정 없이 그대로 Vercel에 배포됩니다.
 
-- 라이브: https://mojikok.vercel.app
+- 라이브: https://kawawamoji.vercel.app
 - 구성: `index.html`(복사 도구·가이드·FAQ), `about.html`, `privacy.html`, `terms.html`, `sitemap.xml`, `robots.txt`, `ads.txt`, `site.webmanifest`
 - 데이터: `data.js` (`build/make_data.py`로 생성) · 화면 로직 `app.js` · 스타일 `styles.css`
 

@@ -1,5 +1,5 @@
-/* 모지콕 데이터 — 카오모지 390개 · 인스타 특수문자 194개 */
-window.MOJI_DATA = {
+/* 카와와모지 데이터 — 카오모지 390개 · 인스타 특수문자 194개 */
+window.KAWAWA_DATA = {
  "categories": [
   {
    "id": "all",
